@@ -1,0 +1,22 @@
+class Solution {
+    public int firstMatchingIndex(String s) {
+        int i=0;
+        int j=s.length()-1;
+        while(i<j){
+            if(s.charAt(i)==s.charAt(j)){
+                return i;
+            }
+            i++;
+           
+            j--;
+        }
+        if(s.length()%2!=0){
+            return (s.length())/2;
+        }
+        return -1;
+    }
+}
+
+// Synced seamlessly with LeetHub Pro
+// Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
+// Get it here: https://chromewebstore.google.com/detail/bcilpkkbokcopmabingnndookdogmbna
