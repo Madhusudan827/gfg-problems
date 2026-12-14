@@ -9,37 +9,21 @@
  * }
  */
 class Solution {
-    public static ListNode findMid(ListNode head){
-        ListNode slow=head;
-        ListNode fast=head;
-        while(fast.next!=null && fast.next.next!=null){
-            slow=slow.next;
-            fast=fast.next.next;
-        }
-        return slow;
-    }
     public boolean isPalindrome(ListNode head) {
-        ListNode mid=findMid(head);
-        ListNode prev=null;
-        ListNode curr=mid;
-        ListNode next;
-        while(curr!=null){
-            next=curr.next;
-            curr.next=prev;
-            prev=curr;
-            curr=next;
+        Stack<Integer> s=new Stack<>();
+        ListNode temp=head;
+        while(temp!=null){
+            s.push(temp.val);
+            temp=temp.next;
         }
-      ListNode  right=prev;
-      ListNode left=head;
-      while(right!=null && left!=null){
-        if(right.val!=left.val){
-            return false;
+        while(!s.isEmpty()){
+            if(s.peek()!=head.val){
+                return false;
+            }
+            s.pop();
+            head=head.next;
         }
-        right=right.next;
-        left=left.next;
-      }
-      return true;
-
+        return true;
     }
 }
 
